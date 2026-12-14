@@ -42,6 +42,7 @@ jobs:
           docker compose -f toolshop/compose.yml up -d --build
           python scripts/wait_for_service.py "$API_URL/status"
           python scripts/wait_for_service.py "$BASE_URL"
+          curl --fail-with-body -sS "$API_URL/products"
       - name: Chạy toàn bộ test
         run: >-
           pytest --browser ${{ matrix.browser }} -n 2 --reruns 1 --reruns-delay 2
@@ -53,6 +54,7 @@ jobs:
         run: |
           mkdir -p reports
           docker compose -f toolshop/compose.yml logs --no-color > reports/docker.log 2>&1
+          docker compose -f toolshop/compose.yml exec -T api sh -c 'cat storage/logs/*.log' > reports/laravel.log 2>&1 || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -91,6 +93,7 @@ jobs:
           docker compose -f toolshop/compose.yml up -d --build
           python scripts/wait_for_service.py "$API_URL/status"
           python scripts/wait_for_service.py "$BASE_URL"
+          curl --fail-with-body -sS "$API_URL/products"
       - name: Chạy nguyên bộ test trên BUGGY
         run: >-
           pytest --browser chromium -n 2 --reruns 1 --reruns-delay 2
@@ -101,6 +104,7 @@ jobs:
         run: |
           mkdir -p reports
           docker compose -f toolshop/compose.yml logs --no-color > reports/docker.log 2>&1
+          docker compose -f toolshop/compose.yml exec -T api sh -c 'cat storage/logs/*.log' > reports/laravel.log 2>&1 || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:

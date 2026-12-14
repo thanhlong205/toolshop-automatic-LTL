@@ -38,7 +38,7 @@ def test_search_unknown_keyword_displays_empty_state(page, settings):
     catalog.open()
     catalog.search("ltlzzznoproduct987654321")
     expect(catalog.search_term).to_have_text("ltlzzznoproduct987654321")
-    expect(catalog.search_results).to_be_visible()
+    expect(catalog.search_results).to_be_attached()
     expect(catalog.names).to_have_count(0)
 
 

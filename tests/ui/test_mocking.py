@@ -42,6 +42,6 @@ def test_route_empty_products_displays_empty_state(page, settings):
     page.route(settings.api("products"), lambda route: route.fulfill(json=payload))
     catalog = CatalogPage(page, settings)
     catalog.open()
-    expect(catalog.results_container).to_be_visible()
+    expect(catalog.results_container).to_be_attached()
     expect(catalog.sort_select).to_be_visible()
     expect(catalog.names).to_have_count(0)

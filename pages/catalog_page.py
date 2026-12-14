@@ -29,6 +29,7 @@ class CatalogPage(BasePage):
         )
 
     def search(self, query):
+        self.names.first.wait_for(state="visible")
         self.search_input.fill(query)
         with self.page.expect_response(self._products_response):
             self.search_button.click()
