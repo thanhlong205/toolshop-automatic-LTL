@@ -36,6 +36,10 @@ class CartPage(BasePage):
             country.select_option("VN")
         else:
             country.fill("VN")
+        # Các bản PROD mới bổ sung số nhà bắt buộc; BUGGY vẫn dùng form địa chỉ cũ.
+        house_number = self.page.get_by_test_id("house_number")
+        if house_number.count():
+            house_number.fill("12")
         self.address_proceed.click()
 
     def pay_cash(self):

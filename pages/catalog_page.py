@@ -14,6 +14,8 @@ class CatalogPage(BasePage):
         self.reset_button = page.get_by_test_id("search-reset")
         self.sort_select = page.get_by_test_id("sort")
         self.no_results = page.get_by_test_id("no-results")
+        self.results_container = page.locator(".col-md-9 .container")
+        self.search_term = page.get_by_test_id("search-term")
         self.search_results = page.get_by_test_id("search_completed")
         self.sorted_results = page.get_by_test_id("sorting_completed")
         self.filtered_results = page.get_by_test_id("filter_completed")
@@ -48,7 +50,11 @@ class CatalogPage(BasePage):
         track = self.slider_track.bounding_box()
         minimum = float(self.max_slider.get_attribute("aria-valuemin"))
         maximum = float(self.max_slider.get_attribute("aria-valuemax"))
-        target = track["x"] + track["width"] * (value - minimum) / (maximum - minimum)
+        target = (
+            track["x"]
+            + handle["width"] / 2
+            + (track["width"] - handle["width"]) * (value - minimum) / (maximum - minimum)
+        )
         # Kéo bằng chuột thật; chỉ một lần nhả chuột phát request lọc.
         self.page.mouse.move(handle["x"] + handle["width"] / 2, handle["y"] + handle["height"] / 2)
         self.page.mouse.down()

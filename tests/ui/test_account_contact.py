@@ -9,12 +9,13 @@ pytestmark = [pytest.mark.ui, pytest.mark.regression]
 
 
 @pytest.mark.smoke
-def test_login_valid_account_displays_account(auth_page, settings):
+def test_login_valid_account_displays_account(auth_page, settings, account):
     """Mục tiêu: tái dùng đăng nhập. Tiền ĐK: storage_state. Mong đợi: truy cập được trang account."""
     profile = ProfilePage(auth_page, settings)
     profile.open("account")
     expect(auth_page.get_by_test_id("page-title")).to_contain_text("My account")
     expect(profile.menu).to_be_visible()
+    expect(profile.menu).to_contain_text(account["first_name"])
 
 
 def test_login_empty_form_shows_required_errors(page, settings):

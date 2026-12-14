@@ -9,7 +9,7 @@ class BasePage:
     def __init__(self, page: Page, settings: Settings):
         self.page = page
         self.settings = settings
-        self.menu = page.get_by_test_id("nav-menu")
+        self.menu = page.get_by_test_id("nav-menu").or_(page.locator("#menu"))
         self.cart_badge = page.get_by_test_id("cart-quantity")
         self.home_link = page.get_by_test_id("nav-home")
         # Footer cũ chưa có data-test; href là thuộc tính nghiệp vụ ổn định.

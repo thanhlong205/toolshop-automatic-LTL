@@ -17,7 +17,7 @@ while time.monotonic() < deadline:
             if response.status == 200:
                 print(f"Sẵn sàng: {args.url}")
                 break
-    except (urllib.error.URLError, TimeoutError):
+    except (urllib.error.URLError, OSError, TimeoutError):
         pass
     Event().wait(2)
 else:
