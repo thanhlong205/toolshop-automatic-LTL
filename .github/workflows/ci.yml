@@ -45,7 +45,7 @@ jobs:
           curl --fail-with-body -sS "$API_URL/products"
       - name: Chạy toàn bộ test
         run: >-
-          pytest --browser ${{ matrix.browser }} -n 2 --reruns 1 --reruns-delay 2
+          pytest --browser ${{ matrix.browser }} -n 2 --maxfail=1 --reruns 1 --reruns-delay 2
           --html=reports/prod-${{ matrix.browser }}.html --self-contained-html
           --junitxml=reports/prod-${{ matrix.browser }}.xml
           --output=test-results/prod-${{ matrix.browser }}
