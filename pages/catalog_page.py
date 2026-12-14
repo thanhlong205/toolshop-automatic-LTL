@@ -33,7 +33,7 @@ class CatalogPage(BasePage):
         self.search_input.fill(query)
         with self.page.expect_response(self._products_response):
             self.search_button.click()
-        self.search_results.wait_for()
+        self.search_results.wait_for(state="attached")
 
     def sort(self, value):
         with self.page.expect_response(self._products_response):

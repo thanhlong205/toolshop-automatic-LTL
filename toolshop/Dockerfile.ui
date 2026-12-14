@@ -3,6 +3,8 @@ WORKDIR /app
 ARG SPRINT=sprint5
 COPY .upstream/${SPRINT}/UI/ ./
 ENV APP_VERSION=ltl-ci NG_CLI_ANALYTICS=false
+# Bật giao diện production (có link GitHub ở footer), giữ API local và tắt GA.
+RUN sed -i 's/production: false/production: true/' src/environments/environment.ts
 RUN npm ci --legacy-peer-deps --no-audit --no-fund \
     && npm run build -- --configuration development
 FROM nginx:1.27-alpine
