@@ -1,0 +1,114 @@
+name: Kiểm thử Toolshop
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: toolshop-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  prod:
+    name: PROD / ${{ matrix.browser }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    env:
+      BASE_URL: http://localhost:4200
+      API_URL: http://localhost:8091
+      ROUTE_PREFIX: ''
+      ADDRESS_STYLE: nested
+      TOKEN_STORAGE: localStorage
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Cài thư viện
+        run: pip install -r requirements.txt
+      - name: Cài trình duyệt và thư viện hệ thống
+        run: playwright install --with-deps ${{ matrix.browser }}
+      - name: Tải Toolshop chính thức theo SHA cố định
+        run: bash scripts/prepare_toolshop.sh
+      - name: Dựng Toolshop trong Docker
+        run: |
+          docker compose -f toolshop/compose.yml up -d --build
+          python scripts/wait_for_service.py "$API_URL/status"
+          python scripts/wait_for_service.py "$BASE_URL"
+      - name: Chạy toàn bộ test
+        run: >-
+          pytest --browser ${{ matrix.browser }} -n 2 --reruns 1 --reruns-delay 2
+          --html=reports/prod-${{ matrix.browser }}.html --self-contained-html
+          --junitxml=reports/prod-${{ matrix.browser }}.xml
+          --output=test-results/prod-${{ matrix.browser }}
+      - name: Lưu log Docker
+        if: always()
+        run: |
+          mkdir -p reports
+          docker compose -f toolshop/compose.yml logs --no-color > reports/docker.log 2>&1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prod-${{ matrix.browser }}-${{ github.run_attempt }}
+          path: |
+            reports/
+            test-results/
+          retention-days: 7
+      - name: Dọn Docker
+        if: always()
+        run: docker compose -f toolshop/compose.yml down -v
+  buggy:
+    name: BUGGY / chromium
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    continue-on-error: true
+    env:
+      BASE_URL: http://localhost:4200
+      API_URL: http://localhost:8091
+      TOOLSHOP_SPRINT: sprint5-with-bugs
+      ROUTE_PREFIX: /#
+      ADDRESS_STYLE: legacy
+      TOKEN_STORAGE: sessionStorage
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: playwright install --with-deps chromium
+      - name: Tải và dựng Toolshop BUGGY chính thức
+        run: |
+          bash scripts/prepare_toolshop.sh
+          docker compose -f toolshop/compose.yml up -d --build
+          python scripts/wait_for_service.py "$API_URL/status"
+          python scripts/wait_for_service.py "$BASE_URL"
+      - name: Chạy nguyên bộ test trên BUGGY
+        run: >-
+          pytest --browser chromium -n 2 --reruns 1 --reruns-delay 2
+          --html=reports/buggy-chromium.html --self-contained-html
+          --junitxml=reports/buggy-chromium.xml --output=test-results/buggy-chromium
+      - name: Lưu log Docker
+        if: always()
+        run: |
+          mkdir -p reports
+          docker compose -f toolshop/compose.yml logs --no-color > reports/docker.log 2>&1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: buggy-chromium-${{ github.run_attempt }}
+          path: |
+            reports/
+            test-results/
+          retention-days: 7
+      - name: Dọn Docker
+        if: always()
+        run: docker compose -f toolshop/compose.yml down -v

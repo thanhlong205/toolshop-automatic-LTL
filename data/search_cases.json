@@ -1,0 +1,5 @@
+[
+  {"query": "pliers", "expected": "pliers"},
+  {"query": "hammer", "expected": "hammer"},
+  {"query": "wrench", "expected": "wrench"}
+]
