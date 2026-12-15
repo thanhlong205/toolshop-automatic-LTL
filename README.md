@@ -93,6 +93,22 @@ Runner dựng **Toolshop chính thức trong Docker**, tránh Cloudflare của s
 
 API chạy qua Nginx/PHP-FPM để hỗ trợ phương thức HTTP QUERY của Toolshop mới. UI bật cấu hình production để có footer giống site công khai nhưng trỏ API local và không bật Google Analytics. Email được đưa vào queue database; bộ test không kiểm tra việc gửi email ra ngoài.
 
+### Demo trên máy trước khi thi
+
+Mở Docker Desktop trước, sau đó chạy:
+
+```bash
+bash scripts/demo.sh up
+bash scripts/demo.sh cart
+bash scripts/demo.sh smoke
+```
+
+Lệnh `up` dựng PROD tại `http://localhost:4200`, API `http://localhost:8091`, rồi đặt tồn kho Combination Pliers thành 100 trong DB riêng. Việc này tránh phụ thuộc tình trạng hết hàng trên website công cộng. Không mock hoặc sửa assertion của test giỏ hàng. Script luôn đặt cấu hình local cho tiến trình con, không đổi file `.env` của bạn.
+
+Các lệnh khác: `check` kiểm tra trước demo, `stock` chuẩn bị lại kho, `api` chạy API, `bdd` mở demo mua hàng, `all` chạy toàn bộ 41 trường hợp Chromium, `stop` dừng container demo. Dùng `bash scripts/demo.sh <lệnh>`. HTML nằm ở `reports/demo/<lệnh>.html`; ảnh/trace khi lỗi nằm ở `test-results/demo/<lệnh>/`. Lần dựng đầu cần mạng để tải mã nguồn, image và thư viện; nên chuẩn bị trước buổi thi. Project Docker riêng có tên `toolshop-ltl-demo`.
+
+### Các lệnh Docker dùng trong CI
+
 ```bash
 bash scripts/prepare_toolshop.sh
 docker compose -f toolshop/compose.yml up -d --build
