@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-15",
+  "run_url": "https://github.com/thanhlong205/toolshop-automatic-LTL/actions/runs/49468810578",
+  "prod": [
+    {
+      "browser": "chromium",
+      "tests": 41,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 28.207
+    },
+    {
+      "browser": "firefox",
+      "tests": 41,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 37.371
+    },
+    {
+      "browser": "webkit",
+      "tests": 41,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 51.206
+    }
+  ]
+}
