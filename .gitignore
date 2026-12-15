@@ -17,3 +17,4 @@ htmlcov/
 toolshop/.upstream/
 toolshop/.build/
 node_modules/
+~$*.docx
