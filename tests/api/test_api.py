@@ -27,6 +27,21 @@ def test_products_get_has_valid_json_schema(api, settings):
         assert isinstance(product["price"], (int, float)) and product["price"] > 0
 
 
+def test_product_detail_matches_catalog_entry(api, settings):
+    """Mục tiêu: chi tiết sản phẩm. Tiền ĐK: danh sách có dữ liệu. Mong đợi: 200, tên và giá khớp."""
+    catalog_response = api.get(settings.api("products"))
+    expect(catalog_response).to_be_ok()
+    products = catalog_response.json()["data"]
+    assert products, "Danh sách sản phẩm trống"
+    product = products[0]
+
+    detail_response = api.get(settings.api(f"products/{product['id']}"))
+    assert detail_response.status == 200, detail_response.text()
+    detail = detail_response.json()
+    assert detail["name"] == product["name"]
+    assert detail["price"] == product["price"]
+
+
 @pytest.mark.parametrize("keyword", ["pliers", "hammer"])
 def test_products_search_returns_matching_names(api, settings, keyword):
     """Mục tiêu: tìm kiếm API. Tiền ĐK: từ khóa tồn tại. Mong đợi: mọi sản phẩm chứa từ khóa."""

@@ -4,7 +4,7 @@
 [![Kiểm tra mã nguồn](https://github.com/thanhlong205/toolshop-automatic-LTL/actions/workflows/quality.yml/badge.svg)](https://github.com/thanhlong205/toolshop-automatic-LTL/actions/workflows/quality.yml)
 
 Đồ án cuối kỳ Chuyên đề Kiểm thử tự động: **Playwright + Pytest (Python), Page Object Model, API, BDD và GitHub Actions**.
-Bộ test có **41 trường hợp**: 29 UI (gồm 2 route/mock), 10 API, 2 lượt Scenario Outline BDD.
+Bộ test có **42 trường hợp**: 29 UI (gồm 2 route/mock), 11 API, 2 lượt Scenario Outline BDD.
 
 Bản báo cáo chính dạng Word: [BAO_CAO_DO_AN_TOOLSHOP.docx](docs/BAO_CAO_DO_AN_TOOLSHOP.docx). File tổng hợp mục tiêu, thiết kế, toàn bộ bảng testcase, kết quả CI, chín lỗi kèm ảnh, hướng dẫn chạy và phân công thành viên theo trạng thái hiện tại.
 
@@ -15,9 +15,9 @@ Hướng dẫn tự thực hành: [Demo và giải thích code theo từng file/
 | Thành viên | MSSV | Lớp | GitHub | Công việc |
 |---|---|---|---|---|
 | Lý Thành Long | 23IT145 | — | [thanhlong205](https://github.com/thanhlong205) | POM, fixture, UI, API, BDD, CI và tài liệu hiện có, có AI hỗ trợ |
-| Le Van Cam | 23IT156 | 23SE3 | [CamLeVan](https://github.com/CamLeVan) | Dự kiến: đọc, chạy và cải thiện API/BDD; bổ sung test và giải thích phần mình thực hiện |
+| Le Van Cam | 23IT156 | 23SE3 | [CamLeVan](https://github.com/CamLeVan) | Phần API/BDD do [Duong22222](https://github.com/Duong22222) thực hiện thay |
 
-Nhóm đã có thông tin hai thành viên theo yêu cầu 2–3 sinh viên. Phân công của Cam là dự kiến; Cam cần tự thực hiện và commit bằng tài khoản của mình trước khi nộp. Xem [quy trình nhóm](docs/QUY_TRINH_NHOM.md).
+Nhóm đã có thông tin hai thành viên theo yêu cầu 2–3 sinh viên. Xem [quy trình nhóm](docs/QUY_TRINH_NHOM.md).
 
 ## Cài đặt
 
@@ -31,7 +31,19 @@ playwright install chromium firefox webkit
 cp .env.example .env
 ```
 
-Windows PowerShell: kích hoạt bằng `.venv\Scripts\Activate.ps1`, sao chép cấu hình bằng `Copy-Item .env.example .env`. Linux cần `playwright install --with-deps`.
+Trên Windows PowerShell, chạy từ thư mục gốc của repo:
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+$env:PLAYWRIGHT_BROWSERS_PATH = Join-Path (Get-Location) '.venv/playwright-browsers'
+.\.venv\Scripts\python.exe -m playwright install chromium firefox webkit
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+```
+
+Nếu mở phiên PowerShell mới, đặt lại `PLAYWRIGHT_BROWSERS_PATH` trước khi chạy test. Trên Linux, cài cả thư viện hệ thống bằng `playwright install --with-deps chromium firefox webkit`. Khi chạy demo Docker, cài và mở Docker Desktop trước. Mỗi máy tự tạo `.venv`, `.env` và dữ liệu Docker bằng các lệnh cài đặt và khởi tạo.
+
+Khi dựng Docker trực tiếp từ bản checkout Windows, lưu `toolshop/start-api.sh` với xuống dòng LF để Bash trong container đọc được. Đặt `$env:PYTHONUTF8 = '1'` trước khi chạy các script Python của demo để in được tiếng Việt trong PowerShell.
 
 `BASE_URL` và `API_URL` bắt buộc. Có thể đặt biến môi trường hoặc file `.env`; biến môi trường đã có sẽ được ưu tiên. Không commit `.env`, mật khẩu, token hoặc file đăng nhập.
 
@@ -53,6 +65,8 @@ pytest --browser chromium --html=reports/prod.html --self-contained-html \
 Tất cả test độc lập; fixture tạo tài khoản riêng bằng API. Không dùng tài khoản chung của lớp. Mật khẩu ngẫu nhiên mạnh và email ngẫu nhiên được tạo tự động. Các test thay đổi giỏ/liên hệ/đơn hàng chỉ dùng dữ liệu do bộ test tạo.
 
 Test tìm kiếm đọc `data/search_cases.json`. Test sắp xếp, hồ sơ và số lượng cũng dùng `parametrize`. Không assert số lượng sản phẩm hoặc ID cố định giữa các môi trường.
+
+Trong phần việc do Duong22222 phụ trách, lệnh `python -m pytest tests/api tests/bdd --browser chromium` chạy trên Windows với Python 3.11.1 và Toolshop PROD công khai. Kết quả **13/13 đạt** (11 API, gồm test chi tiết sản phẩm, và 2 BDD). Lệnh `python -m pytest --collect-only --browser chromium` thu thập đủ 42 lượt trong toàn bộ bộ test.
 
 ## Chạy nguyên bộ test trên BUGGY
 
@@ -97,17 +111,21 @@ API chạy qua Nginx/PHP-FPM để hỗ trợ phương thức HTTP QUERY của T
 
 ### Demo trên máy trước khi thi
 
-Mở Docker Desktop trước, sau đó chạy:
+Trên macOS/Linux, mở Docker Desktop trước, sau đó chạy:
 
 ```bash
 bash scripts/demo.sh up
+bash scripts/demo.sh api
+bash scripts/demo.sh bdd
 bash scripts/demo.sh cart
 bash scripts/demo.sh smoke
 ```
 
 Lệnh `up` dựng PROD tại `http://localhost:4200`, API `http://localhost:8091`, rồi đặt tồn kho Combination Pliers thành 100 trong DB riêng. Việc này tránh phụ thuộc tình trạng hết hàng trên website công cộng. Không mock hoặc sửa assertion của test giỏ hàng. Script luôn đặt cấu hình local cho tiến trình con, không đổi file `.env` của bạn.
 
-Các lệnh khác: `check` kiểm tra trước demo, `stock` chuẩn bị lại kho, `api` chạy API, `bdd` mở demo mua hàng, `all` chạy toàn bộ 41 trường hợp Chromium, `stop` dừng container demo. Dùng `bash scripts/demo.sh <lệnh>`. HTML nằm ở `reports/demo/<lệnh>.html`; ảnh/trace khi lỗi nằm ở `test-results/demo/<lệnh>/`. Lần dựng đầu cần mạng để tải mã nguồn, image và thư viện; nên chuẩn bị trước buổi thi. Project Docker riêng có tên `toolshop-ltl-demo`.
+Môi trường demo được dựng bằng Docker Compose trên Windows. Kết quả chạy với Chromium là **11/11 API** và **2/2 BDD** đạt. Báo cáo HTML nằm trong `reports/demo/api.html` và `reports/demo/bdd.html` trên máy chạy.
+
+Các lệnh khác: `check` kiểm tra trước demo, `stock` chuẩn bị lại kho, `all` chạy toàn bộ 42 trường hợp Chromium, `stop` dừng container demo. Dùng `bash scripts/demo.sh <lệnh>`. HTML nằm ở `reports/demo/<lệnh>.html`; ảnh/trace khi lỗi nằm ở `test-results/demo/<lệnh>/`. Lần dựng đầu cần mạng để tải mã nguồn, image và thư viện; nên chuẩn bị trước buổi thi. Project Docker riêng có tên `toolshop-ltl-demo`.
 
 ### Các lệnh Docker dùng trong CI
 
@@ -168,6 +186,7 @@ Mỗi dòng dưới đây là một kịch bản; các giá trị ở cột inpu
 | API07 | Không có token | GET users/me trong context mới | — | 401 |
 | API08 | Có token | GET users/me với Bearer | Token session | Đúng email, first_name, last_name |
 | API09 | Đăng ký rỗng | POST users/register | {} | 422 và lỗi email/password |
+| API10 | Chi tiết sản phẩm | GET `/products`; lấy ID từ danh sách; GET `/products/{id}` | ID sản phẩm đầu tiên trong kết quả | 200; tên và giá khớp với danh sách |
 | BDD01 | Mua hàng | Given phiên riêng → tìm → thêm → kiểm giỏ → COD | Combination Pliers; lượng 1, 2 | Thanh toán thành công |
 
 Các test đọc dữ liệu hiện có theo hành vi. Với luồng mua hàng, Combination Pliers là dữ liệu nghiệp vụ chung của hai bản, không phải ID cố định. Nếu dữ liệu site công khai thay đổi hoặc hết hàng, lưu log để phân loại và cập nhật dữ liệu đầu vào phù hợp.
