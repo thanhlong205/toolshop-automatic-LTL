@@ -9,7 +9,7 @@
 | 3.5 API | 9 kịch bản, 10 lượt chạy; APIRequestContext, GET/POST, 401/422, schema, Bearer |
 | 3.6 Route | 2 test page.route: chặn ảnh; trả products rỗng và kiểm tra UI |
 | 3.7 BDD | purchase.feature có Scenario Outline/Examples; pytest-bdd gọi POM; kiểm tra thanh toán |
-| 3.8 Git | Repo công khai; main có protection và required checks; PR kèm mô tả/CI; còn cần commit thật của thành viên thứ hai |
+| 3.8 Git | Repo công khai; main có protection và required checks; PR kèm mô tả/CI; đã ghi hai thành viên, CamLeVan còn cần tự thực hiện phần việc và có commit thật |
 | 3.9 Actions | push main, pull_request, workflow_dispatch; 3 browser; ubuntu-latest; fail-fast false; Toolshop Docker chính thức |
 | 3.10 Artifact | pytest-html self-contained; JUnit; retain-on-failure; screenshot only-on-failure; always upload; tên riêng; 7 ngày |
 | 3.11 Flaky/parallel | CI rerun 1 lần, xdist 2 worker; giải thích giới hạn tài nguyên và phân biệt lỗi site/dữ liệu |
@@ -20,4 +20,4 @@
 
 Số testcase là số lượt pytest sau parametrize/Examples. Không cộng hai test cùng một bug thành hai lỗi nghiệp vụ. Kết quả thực chạy xem KET_QUA_KIEM_THU và CI, không suy ra chỉ từ sự hiện diện của file.
 
-Yêu cầu nhóm 2–3 người và mọi người có commit cần chính các thành viên thật hoàn thành. Không thể thay bằng tên/email giả hoặc commit do một người tạo hộ.
+Nhóm đã có Lý Thành Long (23IT145) và Le Van Cam (23IT156, lớp 23SE3). Yêu cầu mọi người có commit cần chính từng thành viên thực hiện; ghi tên và phân công dự kiến chưa thay thế đóng góp thật.

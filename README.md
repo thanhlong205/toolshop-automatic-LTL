@@ -1,4 +1,4 @@
-# Toolshop Automation – Lý Thành Long (23IT145)
+# Toolshop Automation – Đồ án cuối kỳ
 
 [![Kiểm thử Toolshop](https://github.com/thanhlong205/toolshop-automatic-LTL/actions/workflows/ci.yml/badge.svg)](https://github.com/thanhlong205/toolshop-automatic-LTL/actions/workflows/ci.yml)
 [![Kiểm tra mã nguồn](https://github.com/thanhlong205/toolshop-automatic-LTL/actions/workflows/quality.yml/badge.svg)](https://github.com/thanhlong205/toolshop-automatic-LTL/actions/workflows/quality.yml)
@@ -8,11 +8,12 @@ Bộ test có **41 trường hợp**: 29 UI (gồm 2 route/mock), 10 API, 2 lư�
 
 ## Thành viên và phân công
 
-| Thành viên | MSSV | Công việc hiện tại |
-|---|---|---|
-| Lý Thành Long | 23IT145 | POM, fixture, UI, API, BDD, CI và tài liệu, có AI hỗ trợ |
+| Thành viên | MSSV | Lớp | GitHub | Công việc |
+|---|---|---|---|---|
+| Lý Thành Long | 23IT145 | — | [thanhlong205](https://github.com/thanhlong205) | POM, fixture, UI, API, BDD, CI và tài liệu hiện có, có AI hỗ trợ |
+| Le Van Cam | 23IT156 | 23SE3 | [CamLeVan](https://github.com/CamLeVan) | Dự kiến: đọc, chạy và cải thiện API/BDD; bổ sung test và giải thích phần mình thực hiện |
 
-Đề yêu cầu nhóm 2–3 sinh viên. Hiện mới được cung cấp thông tin một thành viên; cần bổ sung thành viên thật và commit của từng người trước khi nộp. Xem [quy trình nhóm](docs/QUY_TRINH_NHOM.md).
+Nhóm đã có thông tin hai thành viên theo yêu cầu 2–3 sinh viên. Phân công của Cam là dự kiến; Cam cần tự thực hiện và commit bằng tài khoản của mình trước khi nộp. Xem [quy trình nhóm](docs/QUY_TRINH_NHOM.md).
 
 ## Cài đặt
 

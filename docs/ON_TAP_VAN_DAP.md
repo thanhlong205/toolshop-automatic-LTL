@@ -1,6 +1,8 @@
-# Ôn vấn đáp – Lý Thành Long, 23IT145
+# Ôn vấn đáp – Nhóm Toolshop
 
 Đọc và tự chạy từng phần trước buổi thi. Các câu dưới đây là gợi ý để hiểu code.
+
+Thành viên: **Lý Thành Long – 23IT145** và **Le Van Cam – 23IT156, lớp 23SE3**. Dự kiến Long trình bày POM/fixture/UI/CI; Cam trình bày API/BDD và phần code Cam tự bổ sung. Mỗi người cần hiểu toàn bộ luồng và giải thích được code trong commit của mình.
 
 ## Kịch bản trình bày 10 phút
 
