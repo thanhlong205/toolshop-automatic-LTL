@@ -6,6 +6,8 @@
 Đồ án cuối kỳ Chuyên đề Kiểm thử tự động: **Playwright + Pytest (Python), Page Object Model, API, BDD và GitHub Actions**.
 Bộ test có **41 trường hợp**: 29 UI (gồm 2 route/mock), 10 API, 2 lượt Scenario Outline BDD.
 
+Bản báo cáo chính dạng Word: [BAO_CAO_DO_AN_TOOLSHOP.docx](docs/BAO_CAO_DO_AN_TOOLSHOP.docx). File tổng hợp mục tiêu, thiết kế, toàn bộ bảng testcase, kết quả CI, chín lỗi kèm ảnh, hướng dẫn chạy và phân công thành viên theo trạng thái hiện tại.
+
 ## Thành viên và phân công
 
 | Thành viên | MSSV | Lớp | GitHub | Công việc |
