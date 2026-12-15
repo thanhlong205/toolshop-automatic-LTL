@@ -1,0 +1,14 @@
+FROM php:8.3-fpm-bookworm
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    git unzip libzip-dev libicu-dev libpng-dev \
+    && docker-php-ext-install -j2 pdo_mysql zip intl gd \
+    && rm -rf /var/lib/apt/lists/*
+COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
+WORKDIR /app
+ARG SPRINT=sprint5
+COPY .upstream/${SPRINT}/API/ ./
+RUN composer install --no-dev --prefer-dist --no-interaction --no-plugins \
+    --ignore-platform-req=ext-ffi \
+    && cp .env.example .env
+COPY start-api.sh /usr/local/bin/start-api
+CMD ["bash", "/usr/local/bin/start-api"]
