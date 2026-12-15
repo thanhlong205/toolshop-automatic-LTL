@@ -8,6 +8,8 @@ Bộ test có **41 trường hợp**: 29 UI (gồm 2 route/mock), 10 API, 2 lư�
 
 Bản báo cáo chính dạng Word: [BAO_CAO_DO_AN_TOOLSHOP.docx](docs/BAO_CAO_DO_AN_TOOLSHOP.docx). File tổng hợp mục tiêu, thiết kế, toàn bộ bảng testcase, kết quả CI, chín lỗi kèm ảnh, hướng dẫn chạy và phân công thành viên theo trạng thái hiện tại.
 
+Hướng dẫn tự thực hành: [Demo và giải thích code theo từng file/dòng](docs/THUC_HANH_DEMO_VA_VAN_DAP.md), gồm cách chạy Docker riêng và trả lời test kiểm tra gì, vì sao dùng locator, PASS/FAIL dựa vào đâu.
+
 ## Thành viên và phân công
 
 | Thành viên | MSSV | Lớp | GitHub | Công việc |

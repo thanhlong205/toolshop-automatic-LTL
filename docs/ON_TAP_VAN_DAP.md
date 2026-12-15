@@ -2,6 +2,8 @@
 
 Đọc và tự chạy từng phần trước buổi thi. Các câu dưới đây là gợi ý để hiểu code.
 
+Nếu chưa quen mở file và đọc test, bắt đầu từ [Thực hành demo và giải thích code](THUC_HANH_DEMO_VA_VAN_DAP.md): có lệnh demo Docker riêng, vị trí từng file/dòng và mẫu trả lời test kiểm tra gì, vì sao dùng locator, PASS/FAIL dựa vào đâu.
+
 Thành viên: **Lý Thành Long – 23IT145** và **Le Van Cam – 23IT156, lớp 23SE3**. Dự kiến Long trình bày POM/fixture/UI/CI; Cam trình bày API/BDD và phần code Cam tự bổ sung. Mỗi người cần hiểu toàn bộ luồng và giải thích được code trong commit của mình.
 
 ## Kịch bản trình bày 10 phút
@@ -28,7 +30,7 @@ Thành viên: **Lý Thành Long – 23IT145** và **Le Van Cam – 23IT156, lớ
 7. **Đăng nhập một lần nghĩa là gì khi dùng xdist?** Mỗi worker là tiến trình độc lập nên có fixture session riêng. Mỗi worker đăng nhập một lần, không phải toàn bộ máy chỉ có một lần đăng nhập.
 8. **storage_state lưu gì?** Cookie và localStorage. Không lưu sessionStorage; fixture xuất thêm sessionStorage và nạp bằng `add_init_script` ở đúng origin cho BUGGY.
 9. **Vì sao không đưa cart vào storage_state?** File được lưu ngay sau đăng nhập, trước thao tác mua hàng. Mỗi context mới bắt đầu với giỏ riêng.
-10. **Vì sao tự tạo tài khoản?** Tránh ảnh hưởng tài khoản cả lớp và tránh phụ thuộc dữ liệu người khác. Email UUID ngẫu nhiên; mật khẩu có chữ hoa/thường/số/ký tự đặc biệt và phần bí mật ngẫu nhiên.
+10. **Vì sao tự tạo tài khoản?** Tránh ảnh hưởng tài khoản cả lớp và tránh phụ thuộc dữ liệu người khác. Email có phần ngẫu nhiên sinh bằng `secrets.token_hex`; mật khẩu có chữ hoa/thường/số/ký tự đặc biệt và phần bí mật ngẫu nhiên.
 11. **APIRequestContext là gì?** HTTP client của Playwright. Fixture `api` không có token; `auth_api` có Bearer token. Không dùng thư viện requests.
 12. **Vì sao cần Accept JSON?** Để API trả lỗi dạng JSON, tránh chuyển hướng HTML khi chưa xác thực.
 13. **Test schema kiểm tra gì?** `data` là list, `total` là int dương, sản phẩm có ID chuỗi hoặc số, tên chuỗi và giá số dương. Không buộc ID PROD giống BUGGY.
@@ -53,13 +55,14 @@ Thành viên: **Lý Thành Long – 23IT145** và **Le Van Cam – 23IT156, lớ
 ## Demo nhanh
 
 ```bash
-source .venv/bin/activate
-pytest -m smoke --browser chromium --headed
-pytest tests/ui/test_mocking.py --browser chromium
-pytest tests/api --browser chromium
-pytest tests/bdd --browser chromium --headed
-ENV_FILE=.env.buggy.example pytest tests/ui/test_product_cart.py --browser chromium
-playwright show-trace đường-dẫn-tới-trace.zip
+bash scripts/demo.sh up
+bash scripts/demo.sh cart
+bash scripts/demo.sh smoke
+bash scripts/demo.sh api
+bash scripts/demo.sh bdd
+.venv/bin/playwright show-trace đường-dẫn-tới-trace.zip
 ```
+
+Các lệnh `demo.sh` luôn chọn PROD Docker localhost, chuẩn bị kho thật bằng `up`/`stock`. Bộ test trên website công cộng phụ thuộc dữ liệu kho dùng chung. Dùng bằng chứng BUGGY đã tải khi trình bày lỗi, hoặc chạy BUGGY riêng theo README; không gọi bản ghi cũ là kết quả chạy mới.
 
 Mở tab Actions trước buổi thi, tải artifact mới và giải nén sẵn. Artifact CI chỉ lưu 7 ngày; nếu hết hạn thì chạy workflow_dispatch để tạo lại. Tài khoản test và file báo cáo được tạo tự động, không commit `.env` hay trạng thái đăng nhập.

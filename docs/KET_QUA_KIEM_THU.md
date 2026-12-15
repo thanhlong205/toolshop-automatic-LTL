@@ -27,6 +27,25 @@ ENV_FILE=.env.buggy.example pytest -n 2 --browser chromium \
   --junitxml=reports/buggy.xml --output=test-results/buggy
 ```
 
+## Demo Docker trên máy Mac
+
+Ngày 15/12/2026, website công cộng có Combination Pliers hết hàng và khóa ô quantity. Lượt đó dừng ở bước nhập số lượng, chưa tới assertion tính tiền. Để demo chủ động dữ liệu, dự án bổ sung `scripts/demo.sh` dựng PROD Docker riêng và chuẩn bị tồn kho thật bằng `scripts/demo_stock.php`.
+
+Đã chạy trực tiếp trên máy Mac, Chromium:
+
+| Lệnh | Đạt | Fail / Error / Skip | Thời gian JUnit |
+|---|---:|---:|---:|
+| `bash scripts/demo.sh cart` | 1 | 0 / 0 / 0 | 9,888 giây |
+| `bash scripts/demo.sh smoke` | 11 | 0 / 0 / 0 | 5,918 giây |
+| `bash scripts/demo.sh all` | 41 | 0 / 0 / 0 | 18,713 giây |
+| `bash scripts/demo.sh bdd` | 2 | 0 / 0 / 0 | 17,640 giây |
+
+Lượt cart và BDD chạy có cửa sổ trình duyệt. Đã đặt thử kho bằng 0 để xác minh `check` báo hết hàng, rồi chạy `stock` khôi phục thành 100. Không mock API, không thay test/assertion để tạo kết quả đạt. Gateway Nginx đóng gói cấu hình vào image, không cần bind mount file Desktop của macOS.
+
+Số liệu trích từ JUnit tại [demo-verification.json](demo-verification.json). HTML/JUnit đầy đủ có trên máy trong `reports/demo/`. Xem [hướng dẫn từng file/dòng](THUC_HANH_DEMO_VA_VAN_DAP.md) để thực hành demo và vấn đáp.
+
+![Báo cáo thật của lượt Docker local: 41 PASS](screenshots/demo-local-prod.png)
+
 ## CI trên GitHub
 
 Ngày 15/12/2026, [CI đầy đủ UI/API/BDD](https://github.com/thanhlong205/toolshop-automatic-LTL/actions/runs/49468810578) đã đạt:
