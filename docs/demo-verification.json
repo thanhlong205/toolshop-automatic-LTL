@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-15",
+  "environment": "PROD Docker riêng trên macOS",
+  "base_url": "http://localhost:4200",
+  "api_url": "http://localhost:8091",
+  "browser": "chromium",
+  "upstream_revision": "d397d9c627691b186497e218436934c196288059",
+  "preflight": {
+    "stock_zero_rejected": true,
+    "restored_stock": 100
+  },
+  "runs": [
+    {
+      "command": "bash scripts/demo.sh cart",
+      "junit": "reports/demo/cart.xml",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 9.888
+    },
+    {
+      "command": "bash scripts/demo.sh smoke",
+      "junit": "reports/demo/smoke.xml",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 5.918
+    },
+    {
+      "command": "bash scripts/demo.sh all",
+      "junit": "reports/demo/all.xml",
+      "tests": 41,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 18.713
+    },
+    {
+      "command": "bash scripts/demo.sh bdd",
+      "junit": "reports/demo/bdd.xml",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 17.64
+    }
+  ]
+}

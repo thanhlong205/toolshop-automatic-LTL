@@ -8,6 +8,8 @@ Bộ test có **41 trường hợp**: 29 UI (gồm 2 route/mock), 10 API, 2 lư�
 
 Bản báo cáo chính dạng Word: [BAO_CAO_DO_AN_TOOLSHOP.docx](docs/BAO_CAO_DO_AN_TOOLSHOP.docx). File tổng hợp mục tiêu, thiết kế, toàn bộ bảng testcase, kết quả CI, chín lỗi kèm ảnh, hướng dẫn chạy và phân công thành viên theo trạng thái hiện tại.
 
+Hướng dẫn tự thực hành: [Demo và giải thích code theo từng file/dòng](docs/THUC_HANH_DEMO_VA_VAN_DAP.md), gồm cách chạy Docker riêng và trả lời test kiểm tra gì, vì sao dùng locator, PASS/FAIL dựa vào đâu.
+
 ## Thành viên và phân công
 
 | Thành viên | MSSV | Lớp | GitHub | Công việc |
@@ -92,6 +94,22 @@ Workflow chạy khi push main, pull request hoặc workflow_dispatch. Ba job PRO
 Runner dựng **Toolshop chính thức trong Docker**, tránh Cloudflare của site công khai. PROD dùng thư mục sprint5; BUGGY dùng sprint5-with-bugs của cùng revision trong `toolshop/UPSTREAM_REVISION`. Mã nguồn ứng dụng tải vào thư mục được gitignore, không chép bộ test của nhóm khác. Toolshop giữ nguyên chức năng; chỉ cung cấp DB và cấu hình runtime.
 
 API chạy qua Nginx/PHP-FPM để hỗ trợ phương thức HTTP QUERY của Toolshop mới. UI bật cấu hình production để có footer giống site công khai nhưng trỏ API local và không bật Google Analytics. Email được đưa vào queue database; bộ test không kiểm tra việc gửi email ra ngoài.
+
+### Demo trên máy trước khi thi
+
+Mở Docker Desktop trước, sau đó chạy:
+
+```bash
+bash scripts/demo.sh up
+bash scripts/demo.sh cart
+bash scripts/demo.sh smoke
+```
+
+Lệnh `up` dựng PROD tại `http://localhost:4200`, API `http://localhost:8091`, rồi đặt tồn kho Combination Pliers thành 100 trong DB riêng. Việc này tránh phụ thuộc tình trạng hết hàng trên website công cộng. Không mock hoặc sửa assertion của test giỏ hàng. Script luôn đặt cấu hình local cho tiến trình con, không đổi file `.env` của bạn.
+
+Các lệnh khác: `check` kiểm tra trước demo, `stock` chuẩn bị lại kho, `api` chạy API, `bdd` mở demo mua hàng, `all` chạy toàn bộ 41 trường hợp Chromium, `stop` dừng container demo. Dùng `bash scripts/demo.sh <lệnh>`. HTML nằm ở `reports/demo/<lệnh>.html`; ảnh/trace khi lỗi nằm ở `test-results/demo/<lệnh>/`. Lần dựng đầu cần mạng để tải mã nguồn, image và thư viện; nên chuẩn bị trước buổi thi. Project Docker riêng có tên `toolshop-ltl-demo`.
+
+### Các lệnh Docker dùng trong CI
 
 ```bash
 bash scripts/prepare_toolshop.sh
