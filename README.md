@@ -15,7 +15,7 @@ Hướng dẫn tự thực hành: [Demo và giải thích code theo từng file/
 | Thành viên | MSSV | Lớp | GitHub | Công việc |
 |---|---|---|---|---|
 | Lý Thành Long | 23IT145 | — | [thanhlong205](https://github.com/thanhlong205) | POM, fixture, UI, API, BDD, CI và tài liệu hiện có, có AI hỗ trợ |
-| Le Van Cam | 23IT156 | 23SE3 | [CamLeVan](https://github.com/CamLeVan) | Đọc API/BDD và bổ sung kiểm thử API chi tiết sản phẩm đối chiếu với danh sách |
+| Le Van Cam | 23IT156 | 23SE3 | [CamLeVan](https://github.com/CamLeVan) | Phần API/BDD do [Duong22222](https://github.com/Duong22222) thực hiện thay |
 
 Nhóm đã có thông tin hai thành viên theo yêu cầu 2–3 sinh viên. Xem [quy trình nhóm](docs/QUY_TRINH_NHOM.md).
 
@@ -66,7 +66,7 @@ Tất cả test độc lập; fixture tạo tài khoản riêng bằng API. Khô
 
 Test tìm kiếm đọc `data/search_cases.json`. Test sắp xếp, hồ sơ và số lượng cũng dùng `parametrize`. Không assert số lượng sản phẩm hoặc ID cố định giữa các môi trường.
 
-Cam chạy `python -m pytest tests/api tests/bdd --browser chromium` trên Windows với Python 3.11.1 và Toolshop PROD công khai. Kết quả **13/13 đạt** (11 API, gồm test chi tiết sản phẩm, và 2 BDD). Lệnh `python -m pytest --collect-only --browser chromium` thu thập đủ 42 lượt trong toàn bộ bộ test.
+Trong phần việc do Duong22222 phụ trách, lệnh `python -m pytest tests/api tests/bdd --browser chromium` chạy trên Windows với Python 3.11.1 và Toolshop PROD công khai. Kết quả **13/13 đạt** (11 API, gồm test chi tiết sản phẩm, và 2 BDD). Lệnh `python -m pytest --collect-only --browser chromium` thu thập đủ 42 lượt trong toàn bộ bộ test.
 
 ## Chạy nguyên bộ test trên BUGGY
 
@@ -123,7 +123,7 @@ bash scripts/demo.sh smoke
 
 Lệnh `up` dựng PROD tại `http://localhost:4200`, API `http://localhost:8091`, rồi đặt tồn kho Combination Pliers thành 100 trong DB riêng. Việc này tránh phụ thuộc tình trạng hết hàng trên website công cộng. Không mock hoặc sửa assertion của test giỏ hàng. Script luôn đặt cấu hình local cho tiến trình con, không đổi file `.env` của bạn.
 
-Cam dựng cùng môi trường demo bằng Docker Compose trên Windows và chạy hai nhóm với Chromium. API đạt **11/11**, BDD đạt **2/2**. Báo cáo HTML nằm trong `reports/demo/api.html` và `reports/demo/bdd.html` trên máy chạy.
+Môi trường demo được dựng bằng Docker Compose trên Windows. Kết quả chạy với Chromium là **11/11 API** và **2/2 BDD** đạt. Báo cáo HTML nằm trong `reports/demo/api.html` và `reports/demo/bdd.html` trên máy chạy.
 
 Các lệnh khác: `check` kiểm tra trước demo, `stock` chuẩn bị lại kho, `all` chạy toàn bộ 42 trường hợp Chromium, `stop` dừng container demo. Dùng `bash scripts/demo.sh <lệnh>`. HTML nằm ở `reports/demo/<lệnh>.html`; ảnh/trace khi lỗi nằm ở `test-results/demo/<lệnh>/`. Lần dựng đầu cần mạng để tải mã nguồn, image và thư viện; nên chuẩn bị trước buổi thi. Project Docker riêng có tên `toolshop-ltl-demo`.
 
